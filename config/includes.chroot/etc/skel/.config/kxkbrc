@@ -1,6 +1,6 @@
 [Layout]
-DisplayNames=EN,RU
-LayoutList=us,ru
+DisplayNames=EN,RU,KZ
+LayoutList=us,ru,kz
 Model=pc105
 Options=grp:alt_shift_toggle,grp:win_space_toggle
 ResetOldOptions=true

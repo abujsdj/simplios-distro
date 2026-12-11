@@ -60,7 +60,7 @@ lb config \
   --iso-application "${DISTRO_NAME} Live" \
   --iso-publisher "${DISTRO_NAME} Project" \
   --iso-volume "${DISTRO_NAME}_${DISTRO_VERSION}" \
-  --bootappend-live "boot=live components quiet splash locales=ru_RU.UTF-8 keyboard-layouts=us,ru keyboard-options=grp:alt_shift_toggle,grp:win_space_toggle username=user hostname=simplios" \
+  --bootappend-live "boot=live components quiet splash locales=ru_RU.UTF-8 keyboard-layouts=us,ru,kz keyboard-options=grp:alt_shift_toggle,grp:win_space_toggle username=user hostname=simplios" \
   --apt-recommends true \
   --apt-indices true \
   --security true \

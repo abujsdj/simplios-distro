@@ -37,7 +37,7 @@ cat > /etc/opt/chrome/policies/recommended/simplios.json <<'EOF'
 {
   "DefaultBrowserSettingEnabled": true,
   "SpellcheckEnabled": true,
-  "SpellcheckLanguage": ["ru", "en-US"],
+  "SpellcheckLanguage": ["ru", "kk", "en-US"],
   "BookmarkBarEnabled": true,
   "RestoreOnStartup": 4,
   "RestoreOnStartupURLs": [

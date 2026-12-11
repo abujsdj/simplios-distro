@@ -7,22 +7,23 @@ set -euo pipefail
 
 export DEBIAN_FRONTEND=noninteractive
 
-echo ">>> [0100] Настройка локалей (ru_RU.UTF-8 + en_US.UTF-8) и клавиатуры..."
+echo ">>> [0100] Настройка локалей (ru_RU.UTF-8 + kk_KZ.UTF-8 + en_US.UTF-8) и клавиатуры..."
 
 sed -i 's/^# *ru_RU.UTF-8 UTF-8/ru_RU.UTF-8 UTF-8/' /etc/locale.gen
+sed -i 's/^# *kk_KZ.UTF-8 UTF-8/kk_KZ.UTF-8 UTF-8/' /etc/locale.gen
 sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
 locale-gen
 
 cat > /etc/default/locale <<'EOF'
 LANG=ru_RU.UTF-8
-LANGUAGE=ru_RU:ru:en_US:en
+LANGUAGE=ru_RU:ru:kk_KZ:kk:en_US:en
 LC_ALL=ru_RU.UTF-8
 EOF
 
 cat > /etc/default/keyboard <<'EOF'
 XKBMODEL="pc105"
-XKBLAYOUT="us,ru"
-XKBVARIANT=","
+XKBLAYOUT="us,ru,kz"
+XKBVARIANT=",,"
 XKBOPTIONS="grp:alt_shift_toggle,grp:win_space_toggle"
 BACKSPACE="guess"
 EOF

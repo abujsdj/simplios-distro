@@ -60,8 +60,9 @@ cups-filters
 system-config-printer
 print-manager
 
-# Русская проверка орфографии и утилиты рабочего стола
+# Русская и казахская проверка орфографии и утилиты рабочего стола
 hunspell-ru
+hunspell-kk
 libglib2.0-bin
 
 # Обновления и базовая безопасность
