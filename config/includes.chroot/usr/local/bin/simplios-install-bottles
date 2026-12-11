@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# SimpliOS: Установка Bottles (удобный менеджер Windows-программ и игр) в 1 клик
+# ==============================================================================
+set -euo pipefail
+
+if flatpak info com.usebottles.bottles >/dev/null 2>&1; then
+  exec flatpak run com.usebottles.bottles
+fi
+
+if ! zenity --question \
+  --title="Установка Bottles" \
+  --width=460 \
+  --text="Установить Bottles из магазина Flathub?\n\nBottles позволяет легко запускать программы и игры Windows (.exe) в изолированных окружениях.\n\nПотребуется подключение к интернету."; then
+  exit 0
+fi
+
+(
+  echo "# Подключение Flathub..."
+  flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+  echo "# Скачивание и установка Bottles (может занять несколько минут)..."
+  flatpak install --user -y flathub com.usebottles.bottles
+  echo "100"
+) | zenity --progress \
+  --title="Установка Bottles" \
+  --text="Подготовка..." \
+  --pulsate \
+  --auto-close \
+  --no-cancel \
+  --width=460
+
+if flatpak info com.usebottles.bottles >/dev/null 2>&1; then
+  zenity --info \
+    --title="Готово" \
+    --text="Bottles успешно установлен! Сейчас программа откроется."
+  exec flatpak run com.usebottles.bottles
+else
+  zenity --error \
+    --title="Ошибка установки" \
+    --text="Не удалось установить Bottles. Проверьте подключение к интернету и попробуйте снова."
+  exit 1
+fi

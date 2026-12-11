@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=App Store
+Name[ru]=Магазин приложений
+Comment=Установка Telegram, Discord, Steam и других программ в 1 клик
+Exec=plasma-discover
+Icon=plasmadiscover
+Terminal=false
+Categories=System;

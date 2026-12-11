@@ -1,0 +1,44 @@
+# ==============================================================================
+# KDE Plasma — окружение рабочего стола, настраиваемое в стиле Windows 10/11
+# ==============================================================================
+kde-plasma-desktop
+plasma-workspace
+plasma-desktop
+plasma-widgets-addons
+plasma-runners-addons
+plasma-wallpapers-addons
+plasma-systemmonitor
+plasma-disks
+plasma-browser-integration
+sddm
+sddm-theme-breeze
+powerdevil
+kscreen
+khotkeys
+kmenuedit
+kinfocenter
+systemsettings
+
+# Единый внешний вид для GTK-приложений (включая Chrome)
+kde-config-gtk-style
+breeze-gtk-theme
+breeze-icon-theme
+breeze-cursor-theme
+qdbus-qt5
+
+# Превью картинок, PDF и видео в Проводнике (Dolphin) как в Windows
+dolphin
+dolphin-plugins
+kio-extras
+ffmpegthumbs
+kdegraphics-thumbnailers
+kde-cli-tools
+
+# Магазин приложений с поддержкой Flatpak (Flathub)
+plasma-discover
+plasma-discover-backend-flatpak
+flatpak
+
+# Плавный экран загрузки
+plymouth
+plymouth-themes

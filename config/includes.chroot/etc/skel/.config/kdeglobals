@@ -1,0 +1,21 @@
+[General]
+BrowserApplication=google-chrome.desktop
+ColorScheme=BreezeLight
+Name=Breeze Light
+TerminalApplication=konsole
+fixed=Noto Sans Mono,10,-1,5,50,0,0,0,0,0
+font=Noto Sans,10,-1,5,50,0,0,0,0,0
+menuFont=Noto Sans,10,-1,5,50,0,0,0,0,0
+smallestReadableFont=Noto Sans,8,-1,5,50,0,0,0,0,0
+toolBarFont=Noto Sans,10,-1,5,50,0,0,0,0,0
+
+[Icons]
+Theme=breeze
+
+[KDE]
+LookAndFeelPackage=org.kde.breeze.desktop
+SingleClick=false
+ShowDeleteCommand=true
+
+[Translations]
+LANGUAGE=ru:en_US

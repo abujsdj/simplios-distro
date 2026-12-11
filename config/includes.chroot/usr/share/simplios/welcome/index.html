@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Добро пожаловать в SimpliOS — Памятка после Windows</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans", "Liberation Sans", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      padding: 40px 24px 36px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+    main {
+      max-width: 980px;
+      margin: -20px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .key-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    kbd {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: monospace;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .tip {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #0c4a6e;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .mini {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .mini h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .mini p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Добро пожаловать в SimpliOS!</h1>
+    <p>Здесь всё работает так же, как вы привыкли в Windows — без терминала и сложных настроек. Ниже короткая шпаргалка на 2 минуты.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Где найти привычные программы после Windows</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>В Windows</th>
+            <th>В SimpliOS (уже установлено)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Google Chrome</td><td><strong>Google Chrome</strong> (закреплён на панели задач и назначен по умолчанию)</td></tr>
+          <tr><td>Проводник (Этот компьютер)</td><td><strong>Проводник (Dolphin)</strong> — открывается двойным кликом или <kbd>Win</kbd>+<kbd>E</kbd></td></tr>
+          <tr><td>Microsoft Word, Excel, PowerPoint</td><td><strong>OnlyOffice</strong> — привычное ленточное меню и полная поддержка .docx / .xlsx / .pptx</td></tr>
+          <tr><td>Microsoft Store / сайты программ</td><td><strong>Магазин приложений (Discover)</strong> — Telegram, Discord, Steam, Spotify и др. в 1 клик</td></tr>
+          <tr><td>Ножницы (скриншоты)</td><td><strong>Spectacle</strong> — нажмите <kbd>Print</kbd> или <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td></tr>
+          <tr><td>Диспетчер задач</td><td><strong>Системный монитор</strong> — нажмите <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td></tr>
+          <tr><td>Paint</td><td><strong>KolourPaint</strong> (в меню «Пуск» → Графика)</td></tr>
+          <tr><td>WinRAR / 7-Zip</td><td><strong>Ark</strong> (поддерживает ZIP, 7Z, RAR прямо из контекстного меню)</td></tr>
+          <tr><td>Видеоплеер</td><td><strong>VLC</strong> — открывает любые фильмы и аудио без поиска кодеков</td></tr>
+          <tr><td>Параметры / Панель управления</td><td><strong>Параметры системы</strong> — <kbd>Win</kbd>+<kbd>I</kbd> (Wi-Fi, принтеры, экран, тема)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Привычные горячие клавиши</h2>
+      <div class="keys-grid">
+        <div class="key-item"><span>Сменить язык (EN / RU)</span><span><kbd>Alt</kbd>+<kbd>Shift</kbd> или <kbd>Win</kbd>+<kbd>Space</kbd></span></div>
+        <div class="key-item"><span>Меню «Пуск»</span><kbd>Win</kbd></div>
+        <div class="key-item"><span>Открыть Проводник</span><span><kbd>Win</kbd>+<kbd>E</kbd></span></div>
+        <div class="key-item"><span>Свернуть все окна</span><span><kbd>Win</kbd>+<kbd>D</kbd></span></div>
+        <div class="key-item"><span>Заблокировать экран</span><span><kbd>Win</kbd>+<kbd>L</kbd></span></div>
+        <div class="key-item"><span>Параметры системы</span><span><kbd>Win</kbd>+<kbd>I</kbd></span></div>
+        <div class="key-item"><span>Быстрый поиск / Выполнить</span><span><kbd>Win</kbd>+<kbd>R</kbd></span></div>
+        <div class="key-item"><span>Диспетчер задач</span><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></span></div>
+        <div class="key-item"><span>Скриншот области экрана</span><span><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span></div>
+        <div class="key-item"><span>Закрыть окно</span><span><kbd>Alt</kbd>+<kbd>F4</kbd></span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Как устанавливать новые программы и открывать .exe</h2>
+      <div class="cols">
+        <div class="mini">
+          <h3>1. Магазин приложений (лучший способ)</h3>
+          <p>Откройте <strong>Магазин приложений</strong> на панели задач или рабочем столе. Введите название программы (например, Telegram, Steam, OBS, Viber) и нажмите «Установить» — как на смартфоне.</p>
+        </div>
+        <div class="mini">
+          <h3>2. Программы от Windows (.exe / .msi)</h3>
+          <p>Просто сделайте двойной клик по файлу <code>.exe</code>. Система предложит запустить его через <strong>Wine</strong> или установить <strong>Bottles</strong> в 1 клик для сложных программ и игр.</p>
+        </div>
+        <div class="mini">
+          <h3>3. Обновления системы</h3>
+          <p>Обновления безопасности приходят автоматически, а программы и Chrome обновляются в разделе «Обновления» в Магазине приложений — без принудительных перезагрузок.</p>
+        </div>
+      </div>
+      <div class="tip" style="margin-top: 16px;">
+        <strong>Совет:</strong> вы можете закрыть эту вкладку — памятка всегда останется на Рабочем столе под именем <strong>«Памятка после Windows»</strong>.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

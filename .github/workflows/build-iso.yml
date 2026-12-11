@@ -1,0 +1,102 @@
+name: Build SimpliOS ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      distro_version:
+        description: "Версия релиза SimpliOS"
+        required: true
+        default: "1.0"
+      create_release:
+        description: "Опубликовать результат в GitHub Releases"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space on runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/share/boost
+          df -h
+
+      - name: Build builder container
+        run: |
+          docker build -t simplios-builder -f Dockerfile.builder .
+
+      - name: Build SimpliOS ISO inside Debian Bookworm container
+        env:
+          DISTRO_VERSION: ${{ inputs.distro_version || '1.0' }}
+        run: |
+          mkdir -p "${{ github.workspace }}/out"
+          docker run --rm --privileged \
+            -v "${{ github.workspace }}:/src" \
+            -e "DISTRO_NAME=SimpliOS" \
+            -e "DISTRO_VERSION=${DISTRO_VERSION}" \
+            simplios-builder \
+            'set -euo pipefail
+             rm -rf /tmp/simplios-src /tmp/simplios-work
+             cp -a /src /tmp/simplios-src
+             chmod +x /tmp/simplios-src/build.sh
+             sed -i "s/\r$//" /tmp/simplios-src/build.sh
+             BUILD_DIR=/tmp/simplios-work OUT_DIR=/src/out /tmp/simplios-src/build.sh'
+          ls -lh out/
+
+      - name: Upload single-file ISO artifact (supports up to 10 GB)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimpliOS-${{ inputs.distro_version || '1.0' }}-amd64
+          path: |
+            out/*.iso
+            out/*.sha256
+          retention-days: 30
+
+      - name: Prepare Release files (respect GitHub 2 GiB per-asset limit)
+        if: ${{ inputs.create_release == true }}
+        run: |
+          mkdir -p release-files
+          ISO_PATH="$(find out -maxdepth 1 -type f -name '*.iso' | head -n 1)"
+          ISO_NAME="$(basename "${ISO_PATH}")"
+          ISO_SIZE="$(stat -c%s "${ISO_PATH}")"
+          cp out/*.sha256 release-files/
+          # Лимит одного файла в GitHub Releases — 2 GiB (2147483648 байт)
+          if [ "${ISO_SIZE}" -le 2000000000 ]; then
+            cp "${ISO_PATH}" release-files/
+          else
+            split -b 1800M -d --additional-suffix=.part "${ISO_PATH}" "release-files/${ISO_NAME}."
+            printf '@echo off\r\ncopy /b "%s.*.part" "%s"\r\necho Gotovo! Mozhno kopirovat %s na fleshku Ventoy.\r\npause\r\n' \
+              "${ISO_NAME}" "${ISO_NAME}" "${ISO_NAME}" > "release-files/Собрать_ISO.bat"
+          fi
+          ls -lh release-files/
+
+      - name: Create GitHub Release (optional)
+        if: ${{ inputs.create_release == true }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.distro_version || '1.0' }}-${{ github.run_number }}
+          name: SimpliOS ${{ inputs.distro_version || '1.0' }} (build #${{ github.run_number }})
+          body: |
+            Загрузочный ISO-образ **SimpliOS** (Debian Bookworm + KDE Plasma в стиле Windows 10/11).
+
+            **Как скачать целиком одним файлом (проще всего):**
+            Откройте вкладку **Actions** → этот запуск сборки → раздел **Artifacts** внизу страницы → скачайте `SimpliOS-1.0-amd64` (внутри цельный `.iso` файл).
+
+            *(Если в этом релизе файл разбит на части `.part` из-за лимита GitHub Releases 2 ГБ, скачайте все части + `Собрать_ISO.bat` в одну папку и запустите `Собрать_ISO.bat`.)*
+
+            **В комплекте из коробки:**
+            - Официальный **Google Chrome** (браузер по умолчанию + автообновления)
+            - **OnlyOffice** (интерфейс как Microsoft Office)
+            - **Wine (32/64-бит)** + установщик **Bottles** для `.exe`
+            - **VLC**, архиватор, скриншоты, Paint, магазин приложений **Discover + Flathub**
+            - Русский язык, раскладка `Alt+Shift` / `Win+Space`, двойной клик и горячие клавиши Windows
+          files: |
+            release-files/*

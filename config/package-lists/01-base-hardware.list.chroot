@@ -1,0 +1,80 @@
+# ==============================================================================
+# Базовая система, ядро, драйверы, сети, файловые системы Windows
+# ==============================================================================
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+sudo
+locales
+console-setup
+keyboard-configuration
+
+# Сетевые службы и Bluetooth
+network-manager
+plasma-nm
+wpasupplicant
+wireless-tools
+rfkill
+bluez
+bluedevil
+
+# Звук (PipeWire — современный стандарт без конфликтов)
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+plasma-pa
+
+# Прошивки и микрокод для работы Wi-Fi, видеокарт и ноутбуков "из коробки"
+firmware-linux
+firmware-linux-free
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+intel-microcode
+amd64-microcode
+
+# Загрузчик с официальной подписью Secure Boot + безопасное определение Windows (dual-boot)
+grub-efi-amd64-signed
+shim-signed
+mokutil
+efibootmgr
+os-prober
+
+# Поддержка дисков и флешек Windows (NTFS, exFAT, FAT32)
+ntfs-3g
+exfatprogs
+dosfstools
+udisks2
+gvfs
+mtp-tools
+
+# Печать и сканирование
+cups
+cups-bsd
+cups-filters
+system-config-printer
+print-manager
+
+# Русская проверка орфографии и утилиты рабочего стола
+hunspell-ru
+libglib2.0-bin
+
+# Обновления и базовая безопасность
+unattended-upgrades
+ufw
+ca-certificates
+curl
+wget
+gnupg
+apt-transport-https
+software-properties-common
+xdg-utils
+xdg-user-dirs
+xdg-user-dirs-gtk
+desktop-file-utils
+shared-mime-info

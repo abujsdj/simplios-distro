@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=This PC
+Name[ru]=Этот компьютер
+Comment=Открыть файлы, диски и флешки
+Exec=dolphin
+Icon=computer
+Terminal=false
+Categories=System;FileManager;

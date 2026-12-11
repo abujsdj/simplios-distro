@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Хук 0100: Русский язык по умолчанию, раскладка Alt+Shift / Win+Space,
+# Windows-совместимые шрифты и базовая безопасность (UFW)
+# ==============================================================================
+set -euo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+
+echo ">>> [0100] Настройка локалей (ru_RU.UTF-8 + en_US.UTF-8) и клавиатуры..."
+
+sed -i 's/^# *ru_RU.UTF-8 UTF-8/ru_RU.UTF-8 UTF-8/' /etc/locale.gen
+sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+locale-gen
+
+cat > /etc/default/locale <<'EOF'
+LANG=ru_RU.UTF-8
+LANGUAGE=ru_RU:ru:en_US:en
+LC_ALL=ru_RU.UTF-8
+EOF
+
+cat > /etc/default/keyboard <<'EOF'
+XKBMODEL="pc105"
+XKBLAYOUT="us,ru"
+XKBVARIANT=","
+XKBOPTIONS="grp:alt_shift_toggle,grp:win_space_toggle"
+BACKSPACE="guess"
+EOF
+
+# Настройка подмены шрифтов Windows (Arial, Times New Roman, Calibri, Cambria)
+# чтобы документы .docx/.xlsx/.pptx открывались без "съехавшей" вёрстки
+mkdir -p /etc/fonts/conf.d
+cat > /etc/fonts/local.conf <<'EOF'
+<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+<fontconfig>
+  <alias>
+    <family>Arial</family>
+    <prefer><family>Liberation Sans</family></prefer>
+  </alias>
+  <alias>
+    <family>Times New Roman</family>
+    <prefer><family>Liberation Serif</family></prefer>
+  </alias>
+  <alias>
+    <family>Courier New</family>
+    <prefer><family>Liberation Mono</family></prefer>
+  </alias>
+  <alias>
+    <family>Calibri</family>
+    <prefer><family>Carlito</family></prefer>
+  </alias>
+  <alias>
+    <family>Cambria</family>
+    <prefer><family>Caladea</family></prefer>
+  </alias>
+</fontconfig>
+EOF
+fc-cache -f || true
+
+# Включаем простой файрвол UFW (входящие закрыты, исходящие открыты — как в Windows Defender Firewall)
+if command -v ufw >/dev/null 2>&1; then
+  ufw default deny incoming || true
+  ufw default allow outgoing || true
+  ufw --force enable || true
+fi
+
+# Автоматические обновления безопасности
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+EOF

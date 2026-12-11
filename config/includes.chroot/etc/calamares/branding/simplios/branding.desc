@@ -1,0 +1,35 @@
+---
+componentName: simplios
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 820px,560px
+windowPlacement: center
+
+strings:
+    productName:         SimpliOS
+    shortProductName:    SimpliOS
+    version:             1.0
+    shortVersion:        1.0
+    versionedName:       SimpliOS 1.0
+    shortVersionedName:  SimpliOS 1.0
+    bootloaderEntryName: SimpliOS
+    productUrl:          https://www.debian.org/
+    supportUrl:          https://www.debian.org/support
+    knownIssuesUrl:      https://www.debian.org/releases/bookworm/
+    releaseNotesUrl:     https://www.debian.org/releases/bookworm/
+
+images:
+    productLogo:         "logo.svg"
+    productIcon:         "logo.svg"
+    productWelcome:      "logo.svg"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+style:
+   sidebarBackground:    "#1e293b"
+   sidebarText:          "#f8fafc"
+   sidebarTextSelect:    "#0f172a"
+   sidebarTextHighlight: "#38bdf8"

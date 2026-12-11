@@ -1,0 +1,31 @@
+[ksmserver]
+Lock Session=Meta+L\tCtrl+Alt+L\tScreensaver,Meta+L\tCtrl+Alt+L\tScreensaver,Заблокировать экран
+
+[kwin]
+Show Desktop=Meta+D,Meta+D,Показать рабочий стол
+Window Close=Alt+F4,Alt+F4,Закрыть окно
+Window Maximize=Meta+Up,Meta+PgUp,Развернуть окно
+Window Quick Tile Left=Meta+Left,Meta+Left,Прикрепить окно слева
+Window Quick Tile Right=Meta+Right,Meta+Right,Прикрепить окно справа
+Window Minimize=Meta+Down,Meta+PgDown,Свернуть окно
+
+[org.kde.dolphin.desktop]
+_k_friendly_name=Проводник (Dolphin)
+_launch=Meta+E,Meta+E,Проводник
+
+[org.kde.krunner.desktop]
+_k_friendly_name=Выполнить (KRunner)
+_launch=Meta+R\tAlt+Space\tAlt+F2,Alt+Space\tAlt+F2,Выполнить
+
+[org.kde.plasma-systemmonitor.desktop]
+_k_friendly_name=Диспетчер задач
+_launch=Ctrl+Shift+Esc,none,Диспетчер задач
+
+[org.kde.spectacle.desktop]
+_k_friendly_name=Ножницы (Скриншоты)
+RectangularRegionScreenShot=Meta+Shift+S,Meta+Shift+Print,Снимок области экрана
+_launch=Print,Print,Скриншот
+
+[systemsettings.desktop]
+_k_friendly_name=Параметры системы
+_launch=Meta+I,none,Параметры системы

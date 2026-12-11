@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Хук 0300: Предустановка OnlyOffice Desktop Editors (интерфейс как MS Office)
+# ==============================================================================
+set -euo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+
+echo ">>> [0300] Установка OnlyOffice Desktop Editors..."
+
+mkdir -p /usr/share/keyrings /etc/apt/sources.list.d /tmp/onlyoffice
+
+# Пробуем официальный репозиторий OnlyOffice (чтобы обновления приходили сами)
+if curl -fsSL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x8320ca65cb2de8e5" \
+    | gpg --dearmor -o /usr/share/keyrings/onlyoffice.gpg; then
+  cat > /etc/apt/sources.list.d/onlyoffice.list <<'EOF'
+deb [arch=amd64 signed-by=/usr/share/keyrings/onlyoffice.gpg] https://download.onlyoffice.com/repo/debian squeeze main
+EOF
+  if apt-get update && apt-get install -y onlyoffice-desktopeditors; then
+    echo ">>> [0300] OnlyOffice установлен из официального репозитория."
+    rm -rf /tmp/onlyoffice
+    exit 0
+  fi
+fi
+
+# Резервный способ: прямая загрузка официального .deb пакета
+echo ">>> [0300] Переход на прямую загрузку .deb пакета OnlyOffice..."
+rm -f /etc/apt/sources.list.d/onlyoffice.list
+curl -fsSL -o /tmp/onlyoffice/onlyoffice-desktopeditors_amd64.deb \
+  https://download.onlyoffice.com/install/desktop/editors/linux/onlyoffice-desktopeditors_amd64.deb
+apt-get update
+apt-get install -y /tmp/onlyoffice/onlyoffice-desktopeditors_amd64.deb
+rm -rf /tmp/onlyoffice
+
+echo ">>> [0300] OnlyOffice успешно установлен."

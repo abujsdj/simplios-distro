@@ -1,0 +1,54 @@
+# ==============================================================================
+# Привычные программы "как в Windows" (Chrome и OnlyOffice ставятся хуками)
+# ==============================================================================
+# Мультимедиа и кодеки
+vlc
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
+gstreamer1.0-plugins-ugly
+gstreamer1.0-libav
+ffmpeg
+
+# Привычные стандартные утилиты Windows
+# - Ножницы (скриншоты)
+kde-spectacle
+# - Paint (простой графический редактор)
+kolourpaint
+# - Просмотр фото
+gwenview
+# - Просмотр PDF
+okular
+# - Блокнот / редактор текста
+kate
+# - Калькулятор
+kcalc
+# - Архиватор (аналог WinRAR / 7-Zip)
+ark
+p7zip-full
+unrar-free
+zip
+unzip
+# - Файловый поиск и дисковые утилиты
+filelight
+gparted
+
+# Шрифты, метрически совместимые с Windows (Times, Arial, Calibri, Cambria)
+fonts-liberation
+fonts-liberation2
+fonts-crosextra-carlito
+fonts-crosextra-caladea
+fonts-dejavu
+fonts-noto
+fonts-noto-color-emoji
+fontconfig
+
+# Поддержка программ Windows (.exe / .msi) — wine32 доставляется хуком
+wine
+wine64
+winetricks
+zenity
+
+# Графический установщик системы (простой мастер "Далее -> Далее -> Установить")
+calamares
+calamares-settings-debian

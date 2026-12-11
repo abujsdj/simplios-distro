@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SimpliOS First Login Setup
+Exec=/usr/local/bin/simplios-first-login
+OnlyShowIn=KDE;
+X-KDE-Autostart-Phase=2
+NoDisplay=true

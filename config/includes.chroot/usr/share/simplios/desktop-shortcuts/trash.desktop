@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Link
+Name=Trash
+Name[ru]=Корзина
+Comment=Удалённые файлы
+URL=trash:/
+Icon=user-trash-full
+EmptyIcon=user-trash

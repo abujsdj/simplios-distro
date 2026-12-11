@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Хук 0500: Брендинг SimpliOS, тема входа SDDM и удобство Live-сессии
+# ==============================================================================
+set -euo pipefail
+
+echo ">>> [0500] Применение брендинга SimpliOS..."
+
+cat > /etc/os-release <<'EOF'
+PRETTY_NAME="SimpliOS 1.0 (Debian Bookworm)"
+NAME="SimpliOS"
+VERSION_ID="1.0"
+VERSION="1.0"
+VERSION_CODENAME=bookworm
+ID=debian
+ID_LIKE=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+EOF
+
+# Красивый экран входа SDDM (Breeze) + автовход в Live-режиме (убирается установщиком)
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/10-simplios-theme.conf <<'EOF'
+[Theme]
+Current=breeze
+CursorTheme=breeze_cursors
+
+[General]
+Numlock=on
+EOF
+
+# Включаем NetworkManager и службу печати CUPS
+systemctl enable NetworkManager || true
+systemctl enable cups || true
+systemctl enable bluetooth || true
+systemctl enable sddm || true
+
+# Включаем os-prober, чтобы GRUB всегда корректно видел Windows и не ломал её загрузчик
+mkdir -p /etc/default/grub.d
+cat > /etc/default/grub.d/50-simplios-windows-dualboot.cfg <<'EOF'
+GRUB_DISABLE_OS_PROBER=false
+GRUB_TIMEOUT=5
+EOF
+
+# Подключаем брендинг SimpliOS в установщике Calamares, сохраняя штатные модули Debian
+if [[ -f /etc/calamares/settings.conf ]]; then
+  sed -i 's/^branding:.*/branding: simplios/' /etc/calamares/settings.conf
+fi
+
+# Убедимся, что пользовательские скрипты исполняемые
+chmod +x /usr/local/bin/simplios-* 2>/dev/null || true
+
+# Устанавливаем красивую тему загрузки Plymouth (если доступна)
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+  plymouth-set-default-theme -R bgrt || plymouth-set-default-theme -R spinner || true
+fi
+
+# Очистка кэша APT внутри образа, чтобы ISO весил меньше
+apt-get clean
+
+echo ">>> [0500] Брендинг и финальная полировка образа завершены."

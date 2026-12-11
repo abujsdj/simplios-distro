@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Install SimpliOS
+Name[ru]=Установить SimpliOS
+Comment=Установить систему на компьютер (можно рядом с Windows)
+Exec=pkexec calamares
+Icon=calamares
+Terminal=false
+Categories=System;

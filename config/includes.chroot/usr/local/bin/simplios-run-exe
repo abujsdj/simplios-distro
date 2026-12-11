@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# SimpliOS: Дружелюбный запуск Windows-программ (.exe / .msi) двойным кликом
+# ==============================================================================
+set -euo pipefail
+
+TARGET="${1:-}"
+if [[ -z "${TARGET}" || ! -f "${TARGET}" ]]; then
+  zenity --error \
+    --title="Запуск программы Windows" \
+    --text="Файл не найден. Выберите файл .exe или .msi."
+  exit 1
+fi
+
+FILENAME="$(basename "${TARGET}")"
+EXT="${FILENAME##*.}"
+EXT_LOWER="$(echo "${EXT}" | tr '[:upper:]' '[:lower:]')"
+
+# Если уже установлен Bottles, предлагаем выбор между Wine и Bottles
+if flatpak info com.usebottles.bottles >/dev/null 2>&1; then
+  CHOICE="$(zenity --list --radiolist \
+    --title="Запуск ${FILENAME}" \
+    --text="Как запустить эту программу Windows?" \
+    --width=460 --height=260 \
+    --column="Выбор" --column="Способ" --column="Описание" \
+    TRUE  "wine"    "Быстрый запуск через Wine (подходит для большинства программ)" \
+    FALSE "bottles" "Открыть Bottles (удобно для сложных программ и игр)" \
+    || true)"
+else
+  CHOICE="$(zenity --list --radiolist \
+    --title="Запуск ${FILENAME}" \
+    --text="Это программа для Windows. Как её открыть?" \
+    --width=500 --height=270 \
+    --column="Выбор" --column="Способ" --column="Описание" \
+    TRUE  "wine"            "Запустить сейчас через Wine (быстро)" \
+    FALSE "install-bottles" "Установить Bottles (рекомендуется для игр и сложных программ)" \
+    || true)"
+fi
+
+case "${CHOICE}" in
+  wine)
+    if [[ "${EXT_LOWER}" == "msi" ]]; then
+      exec wine msiexec /i "${TARGET}"
+    else
+      cd "$(dirname "${TARGET}")"
+      exec wine "${TARGET}"
+    fi
+    ;;
+  bottles)
+    exec flatpak run com.usebottles.bottles
+    ;;
+  install-bottles)
+    exec /usr/local/bin/simplios-install-bottles
+    ;;
+  *)
+    exit 0
+    ;;
+esac

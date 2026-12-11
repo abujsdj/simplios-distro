@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Bottles (Windows Apps)
+Name[ru]=Bottles (программы и игры Windows)
+Comment=Установить и открыть Bottles для запуска .exe программ
+Exec=/usr/local/bin/simplios-install-bottles
+Icon=wine
+Terminal=false
+Categories=Utility;System;

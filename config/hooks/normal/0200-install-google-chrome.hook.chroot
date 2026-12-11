@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Хук 0200: Предустановка официального Google Chrome + автообновление через APT
+# ==============================================================================
+set -euo pipefail
+
+export DEBIAN_FRONTEND=noninteractive
+
+echo ">>> [0200] Установка официального Google Chrome..."
+
+mkdir -p /usr/share/keyrings /etc/apt/sources.list.d
+
+curl -fsSL https://dl.google.com/linux/linux_signing_key.pub \
+  | gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
+
+cat > /etc/apt/sources.list.d/google-chrome.list <<'EOF'
+deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main
+EOF
+
+apt-get update
+apt-get install -y --no-install-recommends google-chrome-stable
+
+# Удаляем дублирующий файл репозитория, если пакет создал свой
+if [[ -f /etc/apt/sources.list.d/google-chrome.list.save ]]; then
+  rm -f /etc/apt/sources.list.d/google-chrome.list.save
+fi
+
+# Назначаем Google Chrome браузером по умолчанию во всей системе
+update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/bin/google-chrome-stable 200
+update-alternatives --set x-www-browser /usr/bin/google-chrome-stable
+update-alternatives --install /usr/bin/gnome-www-browser gnome-www-browser /usr/bin/google-chrome-stable 200
+update-alternatives --set gnome-www-browser /usr/bin/google-chrome-stable
+
+# Рекомендованные (не заблокированные!) настройки Chrome для комфортного старта
+mkdir -p /etc/opt/chrome/policies/recommended
+cat > /etc/opt/chrome/policies/recommended/simplios.json <<'EOF'
+{
+  "DefaultBrowserSettingEnabled": true,
+  "SpellcheckEnabled": true,
+  "SpellcheckLanguage": ["ru", "en-US"],
+  "BookmarkBarEnabled": true,
+  "RestoreOnStartup": 4,
+  "RestoreOnStartupURLs": [
+    "file:///usr/share/simplios/welcome/index.html"
+  ]
+}
+EOF
+
+echo ">>> [0200] Google Chrome успешно установлен и назначен браузером по умолчанию."
