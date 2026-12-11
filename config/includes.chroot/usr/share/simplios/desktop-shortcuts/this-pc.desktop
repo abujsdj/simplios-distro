@@ -1,10 +1,10 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=This PC
-Name[ru]=Этот компьютер
-Comment=Открыть файлы, диски и флешки
+Name=Photos and Files
+Name[ru]=Фото и документы
+Comment=Открыть папки, фотографии, документы и флешки
 Exec=dolphin
-Icon=computer
+Icon=folder-pictures
 Terminal=false
 Categories=System;FileManager;

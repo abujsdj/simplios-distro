@@ -60,7 +60,7 @@ if [[ -n "${QDBUS_BIN}" ]] && "${QDBUS_BIN}" org.kde.plasmashell /PlasmaShell >/
 
     var panel = new Panel();
     panel.location = "bottom";
-    panel.height = Math.round(gridUnit * 2.4);
+    panel.height = Math.round(gridUnit * 2.8);
 
     // Кнопка "Пуск" (открывается клавишей Win)
     var kickoff = panel.addWidget("org.kde.plasma.kickoff");
@@ -70,15 +70,16 @@ if [[ -n "${QDBUS_BIN}" ]] && "${QDBUS_BIN}" org.kde.plasmashell /PlasmaShell >/
     kickoff.writeConfig("icon", "start-here-kde");
     kickoff.writeConfig("switchCategoryOnHover", "false");
 
-    // Панель задач с закреплёнными иконками (как в Windows 10/11)
+    // Панель задач с закреплёнными иконками (крупные и понятные)
     var tasks = panel.addWidget("org.kde.plasma.icontasks");
     tasks.currentConfigGroup = ["General"];
     tasks.writeConfig("launchers", [
       "applications:google-chrome.desktop",
+      "applications:simplios-whatsapp.desktop",
+      "applications:simplios-youtube.desktop",
       "applications:org.kde.dolphin.desktop",
       "applications:onlyoffice-desktopeditors.desktop",
-      "applications:org.kde.discover.desktop",
-      "applications:systemsettings.desktop"
+      "applications:simplios-app-catalog.desktop"
     ]);
     tasks.writeConfig("groupingStrategy", "1");
     tasks.writeConfig("middleClickAction", "2");

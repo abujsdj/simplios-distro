@@ -3,195 +3,181 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Добро пожаловать в SimpliOS — Памятка после Windows</title>
+  <title>Добро пожаловать! — Простая памятка</title>
   <style>
     :root {
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #475569;
+      --muted: #334155;
       --accent: #0284c7;
-      --accent-soft: #e0f2fe;
-      --border: #e2e8f0;
+      --border: #cbd5e1;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Noto Sans", "Liberation Sans", Arial, sans-serif;
+      font-size: 18px;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
     }
     header {
       background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff;
-      padding: 40px 24px 36px;
+      padding: 36px 24px 32px;
       text-align: center;
     }
     header h1 {
-      margin: 0 0 8px;
-      font-size: 2rem;
+      margin: 0 0 10px;
+      font-size: 2.1rem;
     }
     header p {
       margin: 0 auto;
-      max-width: 720px;
-      font-size: 1.05rem;
-      opacity: 0.95;
+      max-width: 760px;
+      font-size: 1.15rem;
+      opacity: 0.96;
     }
     main {
       max-width: 980px;
-      margin: -20px auto 48px;
+      margin: -18px auto 48px;
       padding: 0 20px;
       display: grid;
-      gap: 20px;
+      gap: 22px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
     h2 {
-      margin: 0 0 14px;
-      font-size: 1.3rem;
+      margin: 0 0 16px;
+      font-size: 1.45rem;
       color: var(--text);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      background: #f8fafc;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .keys-grid {
+    .quick-links {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
     }
-    .key-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
+    .btn-link {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 12px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: #fff;
+      transition: transform 0.12s ease;
     }
-    kbd {
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-bottom-width: 2px;
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-family: monospace;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #0f172a;
-      white-space: nowrap;
-    }
-    .tip {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 14px 16px;
-      color: #0c4a6e;
-    }
-    .cols {
+    .btn-link:hover { transform: translateY(-2px); }
+    .bg-wa { background: #16a34a; }
+    .bg-yt { background: #dc2626; }
+    .bg-gl { background: #2563eb; }
+    .bg-eg { background: #0284c7; }
+    .bg-ks { background: #e11d48; }
+    .bg-ml { background: #0f766e; }
+    .steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 16px;
     }
-    .mini {
+    .step {
       background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
     }
-    .mini h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: #0369a1;
     }
-    .mini p {
+    .step p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+    }
+    kbd {
+      background: #fff;
+      border: 1px solid #94a3b8;
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      padding: 2px 9px;
+      font-family: monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .tip {
+      margin-top: 16px;
+      background: #e0f2fe;
+      border-left: 5px solid #0284c7;
+      border-radius: 10px;
+      padding: 16px 18px;
+      color: #0c4a6e;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Добро пожаловать в SimpliOS!</h1>
-    <p>Здесь всё работает так же, как вы привыкли в Windows — без терминала и сложных настроек. Ниже короткая шпаргалка на 2 минуты.</p>
+    <h1>Добро пожаловать! Всё готово к работе</h1>
+    <p>На этом компьютере всё устроено просто и привычно, как в Windows. Нажмите на нужную кнопку ниже или на значки внизу экрана.</p>
   </header>
 
   <main>
     <section class="card">
-      <h2>Где найти привычные программы после Windows</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>В Windows</th>
-            <th>В SimpliOS (уже установлено)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Google Chrome</td><td><strong>Google Chrome</strong> (закреплён на панели задач и назначен по умолчанию)</td></tr>
-          <tr><td>Проводник (Этот компьютер)</td><td><strong>Проводник (Dolphin)</strong> — открывается двойным кликом или <kbd>Win</kbd>+<kbd>E</kbd></td></tr>
-          <tr><td>Microsoft Word, Excel, PowerPoint</td><td><strong>OnlyOffice</strong> — привычное ленточное меню и полная поддержка .docx / .xlsx / .pptx</td></tr>
-          <tr><td>Microsoft Store / сайты программ</td><td><strong>Магазин приложений (Discover)</strong> — Telegram, Discord, Steam, Spotify и др. в 1 клик</td></tr>
-          <tr><td>Ножницы (скриншоты)</td><td><strong>Spectacle</strong> — нажмите <kbd>Print</kbd> или <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td></tr>
-          <tr><td>Диспетчер задач</td><td><strong>Системный монитор</strong> — нажмите <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td></tr>
-          <tr><td>Paint</td><td><strong>KolourPaint</strong> (в меню «Пуск» → Графика)</td></tr>
-          <tr><td>WinRAR / 7-Zip</td><td><strong>Ark</strong> (поддерживает ZIP, 7Z, RAR прямо из контекстного меню)</td></tr>
-          <tr><td>Видеоплеер</td><td><strong>VLC</strong> — открывает любые фильмы и аудио без поиска кодеков</td></tr>
-          <tr><td>Параметры / Панель управления</td><td><strong>Параметры системы</strong> — <kbd>Win</kbd>+<kbd>I</kbd> (Wi-Fi, принтеры, экран, тема)</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="card">
-      <h2>Привычные горячие клавиши</h2>
-      <div class="keys-grid">
-        <div class="key-item"><span>Сменить язык (EN / RU / KZ)</span><span><kbd>Alt</kbd>+<kbd>Shift</kbd> или <kbd>Win</kbd>+<kbd>Space</kbd></span></div>
-        <div class="key-item"><span>Меню «Пуск»</span><kbd>Win</kbd></div>
-        <div class="key-item"><span>Открыть Проводник</span><span><kbd>Win</kbd>+<kbd>E</kbd></span></div>
-        <div class="key-item"><span>Свернуть все окна</span><span><kbd>Win</kbd>+<kbd>D</kbd></span></div>
-        <div class="key-item"><span>Заблокировать экран</span><span><kbd>Win</kbd>+<kbd>L</kbd></span></div>
-        <div class="key-item"><span>Параметры системы</span><span><kbd>Win</kbd>+<kbd>I</kbd></span></div>
-        <div class="key-item"><span>Быстрый поиск / Выполнить</span><span><kbd>Win</kbd>+<kbd>R</kbd></span></div>
-        <div class="key-item"><span>Диспетчер задач</span><span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></span></div>
-        <div class="key-item"><span>Скриншот области экрана</span><span><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></span></div>
-        <div class="key-item"><span>Закрыть окно</span><span><kbd>Alt</kbd>+<kbd>F4</kbd></span></div>
+      <h2>Быстрый переход в 1 нажатие</h2>
+      <div class="quick-links">
+        <a class="btn-link bg-wa" href="https://web.whatsapp.com" target="_blank">💬 Открыть WhatsApp</a>
+        <a class="btn-link bg-yt" href="https://www.youtube.com" target="_blank">▶️ Открыть YouTube</a>
+        <a class="btn-link bg-gl" href="https://www.google.com" target="_blank">🔍 Поиск Google</a>
+        <a class="btn-link bg-eg" href="https://egov.kz" target="_blank">🏛️ eGov.kz</a>
+        <a class="btn-link bg-ks" href="https://kaspi.kz" target="_blank">🛒 Kaspi.kz</a>
+        <a class="btn-link bg-ml" href="https://mail.google.com" target="_blank">✉️ Почта</a>
       </div>
     </section>
 
     <section class="card">
-      <h2>Как устанавливать новые программы и открывать .exe</h2>
-      <div class="cols">
-        <div class="mini">
-          <h3>1. Магазин приложений (лучший способ)</h3>
-          <p>Откройте <strong>Магазин приложений</strong> на панели задач или рабочем столе. Введите название программы (например, Telegram, Steam, OBS, Viber) и нажмите «Установить» — как на смартфоне.</p>
+      <h2>Как подключить WhatsApp за 30 секунд</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>1. Откройте зелёный значок WhatsApp</h3>
+          <p>Он находится на Рабочем столе и на нижней панели рядом с Google Chrome.</p>
         </div>
-        <div class="mini">
-          <h3>2. Программы от Windows (.exe / .msi)</h3>
-          <p>Просто сделайте двойной клик по файлу <code>.exe</code>. Система предложит запустить его через <strong>Wine</strong> или установить <strong>Bottles</strong> в 1 клик для сложных программ и игр.</p>
+        <div class="step">
+          <h3>2. Откройте WhatsApp на телефоне</h3>
+          <p>Нажмите на три точки (или «Настройки») → <strong>«Связанные устройства»</strong> → <strong>«Привязка устройства»</strong>.</p>
         </div>
-        <div class="mini">
-          <h3>3. Обновления системы</h3>
-          <p>Обновления безопасности приходят автоматически, а программы и Chrome обновляются в разделе «Обновления» в Магазине приложений — без принудительных перезагрузок.</p>
+        <div class="step">
+          <h3>3. Наведите камеру на QR-код</h3>
+          <p>Все ваши чаты, контакты и фото сразу появятся на большом экране. Повторять это больше не придётся!</p>
         </div>
       </div>
-      <div class="tip" style="margin-top: 16px;">
-        <strong>Совет:</strong> вы можете закрыть эту вкладку — памятка всегда останется на Рабочем столе под именем <strong>«Памятка после Windows»</strong>.
+    </section>
+
+    <section class="card">
+      <h2>Самое важное — за 1 минуту</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Язык клавиатуры (Рус / Қаз / Eng)</h3>
+          <p>Нажмите одновременно <kbd>Alt</kbd> + <kbd>Shift</kbd> (или <kbd>Win</kbd> + <kbd>Пробел</kbd>). Текущий язык (<strong>RU / KZ / EN</strong>) всегда виден в правом нижнем углу рядом с часами.</p>
+        </div>
+        <div class="step">
+          <h3>Установить Telegram, Zoom или Viber</h3>
+          <p>Нажмите на синий значок <strong>«Установить программы»</strong> (с плюсиком) на Рабочем столе или внизу экрана — выберите нужную программу и нажмите «ОК».</p>
+        </div>
+        <div class="step">
+          <h3>Фотографии, документы и флешки</h3>
+          <p>Откройте значок <strong>«Фото и документы»</strong> (открывается двойным щелчком мыши, как в Windows). Документы Word и таблицы Excel открываются в программе <strong>OnlyOffice</strong>.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <strong>Подсказка:</strong> вы всегда сможете снова открыть эту памятку — она лежит на Рабочем столе под именем <strong>«Памятка (Помощь)»</strong>.
       </div>
     </section>
   </main>

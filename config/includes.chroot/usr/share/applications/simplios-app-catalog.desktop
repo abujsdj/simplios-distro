@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Install Programs
+Name[ru]=Установить программы
+Comment=Простая установка WhatsApp, Telegram, Zoom, Viber в 1 нажатие
+Exec=/usr/local/bin/simplios-app-catalog
+Icon=simplios-catalog
+Terminal=false
+Categories=System;

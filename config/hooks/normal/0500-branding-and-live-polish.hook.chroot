@@ -47,6 +47,11 @@ if [[ -f /etc/calamares/settings.conf ]]; then
   sed -i 's/^branding:.*/branding: simplios/' /etc/calamares/settings.conf
 fi
 
+# Обновляем кэш иконок (WhatsApp, YouTube, Каталог программ)
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -f /usr/share/icons/hicolor || true
+fi
+
 # Убедимся, что пользовательские скрипты исполняемые
 chmod +x /usr/local/bin/simplios-* 2>/dev/null || true
 

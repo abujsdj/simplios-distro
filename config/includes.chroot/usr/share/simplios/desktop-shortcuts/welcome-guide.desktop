@@ -1,9 +1,9 @@
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Windows Switcher Guide
-Name[ru]=Памятка после Windows
-Comment=Короткая инструкция: горячие клавиши, программы и .exe
+Name=Help Guide
+Name[ru]=Памятка (Помощь)
+Comment=Простая и крупная подсказка по работе на компьютере
 Exec=/usr/bin/google-chrome-stable file:///usr/share/simplios/welcome/index.html
 Icon=help-contents
 Terminal=false

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=YouTube
+Name[ru]=YouTube
+Comment=Видео, рецепты, новости и фильмы
+Exec=/usr/bin/google-chrome-stable --app=https://www.youtube.com --class=YouTube
+Icon=simplios-youtube
+Terminal=false
+Categories=AudioVideo;Network;
+StartupWMClass=YouTube

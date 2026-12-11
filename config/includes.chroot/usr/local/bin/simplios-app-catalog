@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# SimpliOS: Простой и понятный каталог нужных программ (без игр и сложностей)
+# ==============================================================================
+set -euo pipefail
+
+install_flatpak_app() {
+  local app_id="$1"
+  local app_name="$2"
+
+  if flatpak info "${app_id}" >/dev/null 2>&1; then
+    zenity --info \
+      --title="${app_name}" \
+      --width=420 \
+      --text="${app_name} уже установлен! Сейчас программа откроется."
+    flatpak run "${app_id}" >/dev/null 2>&1 &
+    return 0
+  fi
+
+  if ! zenity --question \
+    --title="Установка ${app_name}" \
+    --width=460 \
+    --text="Установить «${app_name}» на компьютер?\n\nПотребуется интернет. Установка займёт 1–3 минуты."; then
+    return 0
+  fi
+
+  (
+    echo "# Подготовка каталога программ..."
+    flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo >/dev/null 2>&1 || true
+    echo "# Скачиваем и устанавливаем ${app_name}, пожалуйста подождите..."
+    flatpak install --user -y flathub "${app_id}"
+    echo "100"
+  ) | zenity --progress \
+    --title="Установка ${app_name}" \
+    --text="Подготовка..." \
+    --pulsate \
+    --auto-close \
+    --no-cancel \
+    --width=460
+
+  if flatpak info "${app_id}" >/dev/null 2>&1; then
+    zenity --info \
+      --title="Готово!" \
+      --width=440 \
+      --text="«${app_name}» успешно установлен!\n\nВы всегда сможете открыть его через кнопку «Пуск». Сейчас программа запустится."
+    flatpak run "${app_id}" >/dev/null 2>&1 &
+  else
+    zenity --error \
+      --title="Не удалось установить" \
+      --width=440 \
+      --text="Не получилось установить «${app_name}». Проверьте, подключён ли Wi-Fi / интернет, и попробуйте ещё раз."
+  fi
+}
+
+CHOICE="$(zenity --list \
+  --title="Установить нужные программы" \
+  --text="Выберите нужную программу и нажмите «ОК»:" \
+  --width=640 --height=420 \
+  --column="Код" --column="Программа" --column="Для чего нужна" \
+  --hide-column=1 \
+  "whatsapp" "WhatsApp (уже готов!)"        "Сообщения, фото и звонки — открыть сразу" \
+  "telegram" "Telegram"                      "Общение с близкими, новости и каналы" \
+  "zoom"     "Zoom"                          "Видеозвонки с семьёй и друзьями" \
+  "viber"    "Viber"                         "Сообщения и звонки Viber" \
+  "youtube"  "YouTube (уже готов!)"          "Видео, фильмы, рецепты и музыка" \
+  "egov"     "eGov.kz и госуслуги"           "Открыть портал eGov.kz в Chrome" \
+  "discover" "Другие программы (всего 2000+)" "Открыть полный магазин программ" \
+  || true)"
+
+case "${CHOICE}" in
+  whatsapp)
+    /usr/bin/google-chrome-stable --app=https://web.whatsapp.com --class=WhatsApp >/dev/null 2>&1 &
+    ;;
+  telegram)
+    install_flatpak_app "org.telegram.desktop" "Telegram"
+    ;;
+  zoom)
+    install_flatpak_app "us.zoom.Zoom" "Zoom"
+    ;;
+  viber)
+    install_flatpak_app "com.viber.Viber" "Viber"
+    ;;
+  youtube)
+    /usr/bin/google-chrome-stable --app=https://www.youtube.com --class=YouTube >/dev/null 2>&1 &
+    ;;
+  egov)
+    /usr/bin/google-chrome-stable "https://egov.kz" >/dev/null 2>&1 &
+    ;;
+  discover)
+    plasma-discover >/dev/null 2>&1 &
+    ;;
+  *)
+    exit 0
+    ;;
+esac

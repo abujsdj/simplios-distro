@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=WhatsApp
+Name[ru]=WhatsApp
+Comment=Сообщения и звонки WhatsApp
+Exec=/usr/bin/google-chrome-stable --app=https://web.whatsapp.com --class=WhatsApp
+Icon=simplios-whatsapp
+Terminal=false
+Categories=Network;InstantMessaging;
+StartupWMClass=WhatsApp
